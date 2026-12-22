@@ -1,0 +1,12 @@
+{{ $pages := .pages }}
+{{ $grouped := $pages.GroupByDate "2006" }}
+{{ range $grouped }}
+<div class="year">{{ .Key }}</div>
+{{ range .Pages }}
+<div class="post-row">
+  <time>{{ .Date.Format "01-02" }}</time>
+  <div class="title"><a href="{{ .Permalink }}">{{ .Title }}</a></div>
+  {{ with .Description }}<div class="desc">{{ . }}</div>{{ end }}
+</div>
+{{ end }}
+{{ end }}

@@ -1,0 +1,19 @@
+{{ define "main" }}
+<div class="hero">
+  <div class="kicker">Notes · Projects · Reading</div>
+  <h1>记录学习、项目与思考——<br/>写给自己，也写给路过的人。</h1>
+  <div class="sub">技术笔记 / AI 项目复盘 / 工具与书</div>
+</div>
+<div class="recent">
+  <div class="label">Recent writing</div>
+  {{ $recent := where .Site.RegularPages "Section" "posts" }}
+  {{ range first 6 $recent.ByDate.Reverse }}
+  <div class="post-row">
+    <time>{{ .Date.Format "2006-01-02" }}</time>
+    <div class="title"><a href="{{ .Permalink }}">{{ .Title }}</a></div>
+    {{ with .Description }}<div class="desc">{{ . }}</div>{{ end }}
+  </div>
+  {{ end }}
+  <a class="more" href="{{ "/archives/" | relURL }}">All writing →</a>
+</div>
+{{ end }}

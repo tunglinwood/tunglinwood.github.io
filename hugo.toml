@@ -1,0 +1,10 @@
+baseURL = "https://tunglinwood.github.io/"
+title = "tunglinwood"
+locale = "zh-CN"
+defaultContentLanguage = "zh-cn"
+
+[permalinks]
+  posts = "/posts/:slug/"
+
+[taxonomies]
+  tag = "tags"

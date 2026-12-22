@@ -1,0 +1,10 @@
+<header>
+  <a class="brand" href="{{ "/" | relURL }}">
+    <span class="mark"></span><span class="name">{{ .Site.Title }}</span>
+  </a>
+  <nav>
+    <a href="{{ "/" | relURL }}" {{ if .IsHome }}class="active"{{ end }}>Writing</a>
+    <a href="{{ "/archives/" | relURL }}" {{ if eq .RelPermalink "/archives/" }}class="active"{{ end }}>Archive</a>
+    <a href="{{ "/about/" | relURL }}" {{ if eq .RelPermalink "/about/" }}class="active"{{ end }}>About</a>
+  </nav>
+</header>
